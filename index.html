@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Camre340 Camera</title>
+<style>
+body{
+background:#0f0f0f;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+.container{
+margin-top:40px;
+}
+video{
+border-radius:12px;
+box-shadow:0 0 15px #00ffcc;
+}
+button{
+padding:12px 25px;
+font-size:18px;
+margin-top:15px;
+cursor:pointer;
+border:none;
+border-radius:8px;
+background:#00ffcc;
+}
+#timer{
+font-size:40px;
+margin-top:20px;
+color:#00ffcc;
+}
+canvas{
+margin-top:20px;
+border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Camre340 Camera</h2>
+<p>Please allow camera and press start</p>
+
+<video id="video" width="320" height="240" autoplay></video>
+
+<div id="timer"></div>
+<br>
+
+<button onclick="startCapture()">Start Camera</button>
+<br>
+
+<canvas id="canvas" width="320" height="240"></canvas>
+<br>
+
+<a id="download"></a>
+</div>
+
+<script>
+let video=document.getElementById("video");
+let canvas=document.getElementById("canvas");
+let timer=document.getElementById("timer");
+
+navigator.mediaDevices.getUserMedia({video:true})
+.then(function(stream){
+video.srcObject=stream;
+});
+
+function startCapture(){
+let time=5;
+let countdown=setInterval(function(){
+timer.innerHTML=time;
+time--;
+if(time<0){
+clearInterval(countdown);
+takePhoto();
+}
+},1000);
+}
+
+function takePhoto(){
+let context=canvas.getContext("2d");
+context.drawImage(video,0,0,320,240);
+let link=document.getElementById("download");
+link.href=canvas.toDataURL("image/png");
+link.download="photo.png";
+link.innerHTML="Download Photo";
+}
+</script>
+
+</body>
+</html>
